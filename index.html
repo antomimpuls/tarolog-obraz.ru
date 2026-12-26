@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <script>
 const SITE_SETTINGS = {
-  'phoneNumber': '+79036728688',
-  'psychicName': 'Нина',
+  'phoneNumber': '+79675802551',
+  'psychicName': 'Мелисса',
   'city': 'Краснодар',
   'address': 'г. Москва, ул. Северная, д. 324, офис 45',
   'enableRedirect': false,
@@ -21,26 +21,26 @@ const SITE_SETTINGS = {
   'siteUrl': 'https://tarolog-obraz.ru/',
   'whatsappMessage': 'Здравствуйте, хочу обратиться к вам за помощью.',
   'telegramEnabled': true,
-  'telegramNickname': 'NineMag7771',
+  'telegramNickname': 'gadanie0088',
   'yandexMetrikaId': '115548025',
   'psychicImageURL': 'https://tarolog-obraz.ru/photo-c5a29bfb70454800a899d69382eba03d.jpg',
   'workingHours': 'ежедневно 08:30-21:30',
   'responseTime': '6-14 минут',
   'metrikaMessengerVisible': false
 ,
-  "maxEnabled": false,
-  "maxUrl": ""
+  "maxEnabled": true,
+  "maxUrl": "https://web.max.ru/:push?userId=205802275"
 };
-const PSYCHIC_NAME=SITE_SETTINGS.psychicName||'Нина';
+const PSYCHIC_NAME=SITE_SETTINGS.psychicName||'Мелисса';
 const PHONE_DIGITS=(SITE_SETTINGS.phoneNumber||'').replace(/\D/g,'');
 const WHATSAPP_MESSAGE=PSYCHIC_NAME ? `Здравствуйте, ${PSYCHIC_NAME}! Хочу обратиться к вам за помощью.` : 'Здравствуйте, хочу обратиться к вам за помощью.';
 const ENCODED_MESSAGE=encodeURIComponent(WHATSAPP_MESSAGE);
-const WA_URL="https://wa.me/79036728688?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9D%D0%B8%D0%BD%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%B2%D0%B0%D0%BC%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E.";
-const FALLBACK_WA_URL="https://wa.me/79036728688?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9D%D0%B8%D0%BD%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%B2%D0%B0%D0%BC%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E.";
+const WA_URL="https://wa.me/79675802551?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9C%D0%B5%D0%BB%D0%B8%D1%81%D1%81%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%B2%D0%B0%D0%BC%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E.";
+const FALLBACK_WA_URL="https://wa.me/79675802551?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9C%D0%B5%D0%BB%D0%B8%D1%81%D1%81%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%B2%D0%B0%D0%BC%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E.";
 const TARGET_WA_URL=WA_URL||FALLBACK_WA_URL;
 const TELEGRAM_ENABLED=Number(SITE_SETTINGS.telegramEnabled||0)===1;
 const TELEGRAM_NICKNAME=(SITE_SETTINGS.telegramNickname||'').replace(/^@+/,'');
-const TELEGRAM_URL="https://t.me/NineMag7771?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9D%D0%B8%D0%BD%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%B2%D0%B0%D0%BC%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E.";
+const TELEGRAM_URL="https://t.me/gadanie0088?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9C%D0%B5%D0%BB%D0%B8%D1%81%D1%81%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%B2%D0%B0%D0%BC%20%D0%B7%D0%B0%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D1%8C%D1%8E.";
 
 const SITE_STATS_TRACKER_CONFIG = {
     projectUrl: "https://stats.vulkanblok.ru",
@@ -976,7 +976,6 @@ footer{background:#0b131a;padding:40px 0;text-align:center;border-top:1px solid 
 .studio-photo-backdrop{position:absolute;inset:7px;border-radius:50%;overflow:hidden;z-index:1;background:center/cover no-repeat url("https://tarolog-obraz.ru/photo-c5a29bfb70454800a899d69382eba03d.jpg");filter:blur(8px);opacity:.85;pointer-events:none}
 .hero-img #psychicImage{box-sizing:border-box!important;object-fit:contain!important;object-position:center!important;padding:12%!important;background:transparent!important}
 </style>
-<!-- blk-6b470dc71b 492b6aff9387 -->
 <style id="box-efec432544">
 /* Messenger presentation. Reserve the strip before the first block; keep window scrolling. */
 :root{--msg-inset:env(safe-area-inset-top,0px);--msg-strip:calc(68px + var(--msg-inset))}
@@ -1061,6 +1060,7 @@ body .contact-list a:is(#contactWa,#contactTg,#contactMax,#contactPhone,#contact
  body .sticky-messengers.sticky-messengers:not(.is-open)>.btn:is(.btn-wa,.btn-tg){padding-inline:6px!important;gap:4px!important}
 }
 </style>
+<!-- blk-6b470dc71b 73ee07b66891 -->
 </head>
 <body>
 
@@ -1491,7 +1491,7 @@ body .contact-list a:is(#contactWa,#contactTg,#contactMax,#contactPhone,#contact
         <p>ОГРНИП: 325774600019856</p>
         <p>ИНН: 773401256734</p>
         <p>Адрес: 123112, г. Москва, Пресненская наб., д. 8, офис 1205</p>
-        <p>Телефон: +7 (903) 672-86-88</p>
+        <p>Телефон: +7 (967) 580-25-51</p>
         <p>Email: info@tarolog-obraz.ru</p>
         </div>
         <p style="font-size:0.9rem;color:#a6adb9;font-style:italic;margin-bottom:30px">Дата последнего обновления: 5 ноября 2025 года</p>
@@ -1526,7 +1526,7 @@ body .contact-list a:is(#contactWa,#contactTg,#contactMax,#contactPhone,#contact
 <p>Для этого напишите на контактный email, указанный ниже.</p>
         <h2>8. Данные для связи</h2>
         <div class="company-info">
-        <p>Телефон: <a href="tel:+79036728688" style="color:#c08b2f;text-decoration:none">+7 (903) 672-86-88</a></p>
+        <p>Телефон: <a href="tel:+79675802551" style="color:#c08b2f;text-decoration:none">+7 (967) 580-25-51</a></p>
         <p>Email: <a href="mailto:info@tarolog-obraz.ru" style="color:#c08b2f;text-decoration:none">info@tarolog-obraz.ru</a></p>
         <p>Сайт: <a href="https://tarolog-obraz.ru/" style="color:#c08b2f;text-decoration:none" target="_blank">https://tarolog-obraz.ru</a></p>
         </div>
@@ -1810,7 +1810,7 @@ function replaceNamePlaceholders(name){
 }
 
 function setImagesAndTexts(){
-    const psychicName = SETTINGS.psychicName || 'Нина';
+    const psychicName = SETTINGS.psychicName || 'Мелисса';
     replaceNamePlaceholders(psychicName);
     const heroName = document.getElementById('heroName');
     if (heroName) {
